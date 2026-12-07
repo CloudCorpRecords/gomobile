@@ -1,0 +1,8 @@
+# Changelog
+
+## 0.1.0 (2026-12-06)
+
+- First release: a forwarding client for the hosted com.esimgomobile/esimgomobile MCP server (v0.1.0). All captured tools are answered locally for tools/list, and every tools/call is forwarded upstream over a streamable-HTTP JSON-RPC session (initialize, notifications/initialized, tools/call, honouring the Mcp-Session-Id header when the upstream issues one).
+- Tools: `run_speed_test`, `get_public_ip`, `check_roaming_status`, `measure_latency`, `grade_connection_quality`, `detect_captive_portal`, `check_dns_leaks`, `get_wifi_security_checklist`, `lookup_speed_requirements`, `check_coverage`, `estimate_data_usage`, `calculate_roaming_cost`, `plan_multi_country_esim`, `check_device_compatibility`, `check_carrier_lock`, `find_best_network`, `get_airport_connectivity`, `find_free_wifi`, `get_country_fact_sheet`, `check_internet_freedom`, `get_installation_guide`, `troubleshoot_esim`, `lookup_apn_settings`, `setup_dual_sim`, `setup_data_saver`, `format_international_number`, `calculate_data_budget`, `list_available_plans`, `recommend_plan`, `get_travel_data_checklist`, `search_plans`, `get_plan_details`, `compare_plans`, `validate_order_draft`, `plan_trip`, `list_country_networks` — the full captured surface, 36 of 36 tools.
+- Upstream results pass through verbatim, including the isError flag; upstream failures surface as `gomobile error:` text results.
+- One bin serves the CLI (one subcommand per tool, plus `--version`) and the stdio MCP server (`mcp` subcommand). The registry record declares no headers on the remote, so no auth header is ever sent.
